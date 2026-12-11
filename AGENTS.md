@@ -11,9 +11,9 @@ Which to read, by what the owner asks:
 - reading or re-reading a company, or `pipeline.mjs next company`: `read-company`
 - fields, messy lists of services or brands: `tidy-names`
 - an equipment brand's warranty, reviews and news, or `brands.mjs gather` done: `read-brand`
-- a Facebook or LinkedIn post, or this week's posts: `node scripts/posts.mjs ideas` for what changed, then `social-post`. File each as
-  `posts/YYYY-MM-DD-<slug>/post.md` with `page:` (the path it's about), `platform:`, `status: draft`, `link:` (the page's full address, for the first
-  comment) and the caption as the body, then show the owner with the `work` skill. Every fact and number comes from the idea's line or the page.
+- a Facebook or LinkedIn post, or this week's posts: `node scripts/posts.mjs ideas` for what changed, then `social-post`. Here each
+  `creative.md` also carries `page:` (the path it's about) and `link:` (the page's full address, for the first comment), and every fact and
+  number comes from the idea's line or the page, not from `public/` or `brand/`.
 - a guide or deep dive, or `pipeline.mjs next guide`: `write-guide`
 - is the data right, the monthly audit, a business's correction or removal: `cross-check`
 - pages, filters, the map, the correction form: `site`; the look: `design`

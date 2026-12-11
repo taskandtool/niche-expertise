@@ -192,7 +192,7 @@ starter-app.json  what the app needs and its chat suggestions
 ```
 
 What the agent gathers and writes (`companies.csv`, `raw/`, `records/`,
-`data/`, `content/`, `posts/` and the rest) is not in git. We restore it
+`data/`, `content/`, `creatives/` and the rest) is not in git. We restore it
 from backups on a new machine.
 
 ## Commands

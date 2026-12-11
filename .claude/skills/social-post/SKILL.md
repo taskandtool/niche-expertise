@@ -1,79 +1,53 @@
 ---
 name: social-post
-description: "Writes organic social posts in the owner's voice for Instagram, Facebook, LinkedIn, TikTok, Google Business, Pinterest and X, including slideshows and carousels. Turns one idea into a week of posts. Use for a post, a caption, this week's posts, or \"repurpose this\". Not for paid ads (ad)."
+description: "Makes organic social posts in the owner's voice, each with its picture: Instagram, Facebook, LinkedIn, X, a Google Business update. Use for \"a post\", \"create social posts\", \"a caption\", \"this week's posts\", and follow-ups like \"now for LinkedIn\". Not for paid ads (ads)."
 ---
 
-# Social post
+# Social posts
 
-A platform shows a post to more people when its first viewers send it, save
-it, comment or keep watching. Open with a moment, a number or a question the
-reader recognises. Give them something worth keeping, and ask for one small
-thing the platform rewards.
+A post is the business talking to people who already follow it. Make posts a social media expert would be happy to publish: a picture that stops the scroll and words people want to read. It reads like a person posting, never like an ad.
 
-Example, for Instagram:
+## 1. Research
 
+Read the notes in `public/` and `brand/` and find what is worth posting: work the business has done, what it knows that helps a customer, its people, what customers say, an offer. Look at the photos in `brand/images.md`. Facts, numbers and reviews come only from the notes, and the owner is never given words or feelings the notes do not hold. Read `research/brief.md` when there is one. Look at the posts already in `creatives/` and repeat none of their ideas.
+
+## 2. Ideas
+
+Each post has one idea, made for the people who follow this business, and follows what is known to work on its platform (`references/platforms.md` has the facts that differ). Give a set a mix: something useful, something that shows the work, something about the people, something customers said, at most one that sells. Each has its own look.
+
+Show more than tell. Use the business's own photos where they are striking, and generate a picture when the idea needs one no photo of theirs can show:
+
+```bash
+python3 ~/tools/taskandtool.py make-image --prompt "<the scene, as you would brief a photographer>" --out creatives/<folder>/picture.jpg --size 4:5
 ```
-Three of the five boilers we saw this week had the same problem: pressure under 1 bar.
 
-Check yours now. The gauge is on the front, usually bottom left. Between 1 and 1.5 is right when the heating's off. Under 1, top it up with the filling loop (there's a how-to video in our highlights).
+Never pass a generated picture off as the business's work.
 
-Save this for the first cold morning.
+## 3. The picture
+
+A photo alone is often the best post: use the file as it is. Add words to a picture only when they are the idea, and then build it as its own HTML file at 1080x1350, written from an empty file.
+
+- **Phone first.** Any words on the picture are 50px or more at 1080 wide; nothing under 26px.
+- **Less is more.** Every extra word is cut: no label naming the topic, no banner or strip across the bottom, no small print, no call to action on the picture.
+- **Nothing wraps or clips** by accident.
+
+```bash
+~/.local/bin/chrome-headless-shell --no-sandbox --hide-scrollbars \
+  --window-size=1080,1350 --screenshot=creatives/<folder>/post.png creatives/<folder>/post.html
 ```
 
-## Steps
+Open each picture and look at it, full size and as small as a phone shows it. Fix what is wrong and render again.
 
-Copy and tick:
+## 4. The words
 
-- [ ] 1. **Pillar and platform.** Pick the pillar: education, proof,
-      behind the scenes, offer (at most one post in five) or community
-      (`references/repurpose.md`). Read `references/<platform>.md` for the
-      platform the post is for.
-- [ ] 2. **The idea**, from the sources below.
-- [ ] 3. **The hook and the words.** Make the first line stand alone. Put
-      the hook and its payoff before the platform's cutoff (given in its
-      `references/` file).
-- [ ] 4. **The ask**, one, matched to what the platform rewards: "Save
-      this", "Send this to someone planning a kitchen", "Reply with yours".
-      Keep links out of the body on Facebook, LinkedIn and X.
-- [ ] 5. **The picture**: the owner's photo as it is or edited, a
-      carousel of real job photos, a slideshow (`references/slideshow.md`),
-      a short clip, or one made from scratch (the Pictures section of
-      `AGENTS.md`).
-- [ ] 6. **File it for the owner** where and how this app's `AGENTS.md`
-      says, with the whole caption as it will be pasted and any hashtags as
-      one line (`"#sarasotacoffee #downtownsarasota"`). A week of posts is
-      one review.
-- [ ] 7. **Posting.** Once the owner approves, post it through their
-      posting connection (Zernio, Hootsuite) at the time they chose. Then
-      set `status: posted` and the live `url`. If they have no posting
-      connection, the owner posts it.
+An opening line that earns the next one, then the point, said plainly as the owner would say it. Clear beats clever. Line breaks, ✅ and emoji are welcome where they help. No two open the same way.
 
-## Where post ideas come from
+## 5. Show
 
-Every enquiry and FAQ ("people always ask"); the job in hand (before and
-after, a detail, one decision explained); reviews (the quote, then the story
-behind it); the objection competitors leave unanswered; the season and the
-local calendar; comments on the owner's own posts (answer them as posts);
-the owner's own numbers and opinions; and any ad that won, recut for the
-feed.
+Each post is a folder `creatives/YYYY-MM-DD-<slug>/` with its pictures and `creative.md`: frontmatter `kind: post`, `platform`, `files` and `copy.caption` (the post's words), then a heading and the words for each other platform. Nothing else goes in it. Show the set to the owner as the feed will show it:
 
-## One idea, a week of posts
+```bash
+python3 .claude/skills/social-post/social_mockup.py <folder> [<folder> …] --send "<one line for the owner>"
+```
 
-Write the set as `references/repurpose.md` says. Rewrite the post for each
-platform instead of pasting it across: Instagram and Facebook show less of
-accounts that mostly repost or cross-post unchanged.
-
-## Rules
-
-- Suggest the owner replies to comments in the first hour.
-- No engagement bait ("tag a friend"), no hashtag walls, no watermarked
-  reposts.
-- A review is quoted as written, with permission; customer photos with
-  permission and credit.
-
-## References
-
-- `references/repurpose.md`: the pillars, one idea across platforms, the
-  weekly cadence
-- `references/<platform>.md` (instagram, facebook, linkedin, tiktok, gbp,
-  pinterest, x): what performs, the norms, recipes
+Post only when the owner says so.

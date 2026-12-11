@@ -33,7 +33,7 @@ test("ideas name each page and the facts to use, strongest first, recent only", 
 
 test("a page a filed post already covers is left out", async () => {
   const f = built();
-  f.put("posts/2026-06-12-labor/post.md", "---\npage: /guarantees/labor\nplatform: facebook\nstatus: draft\n---\nCaption.\n");
+  f.put("creatives/2026-06-12-labor/creative.md", "---\nkind: post\npage: /guarantees/labor\nplatform: facebook\nstatus: draft\n---\n");
   const r = await f.run("posts.mjs", ["ideas", "--today", NOW]);
   assert.equal(r.status, 0, r.stderr);
   assert.doesNotMatch(r.stdout, /\/guarantees\/labor/);

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // What on the site is worth a Facebook or LinkedIn post, from data/: each idea with
 // its page and the facts to use, so a post never states a number the site doesn't.
-// The social-post skill writes the posts; posts/<date>-<slug>/post.md files them.
+// The social-post skill writes the posts; creatives/<date>-<slug>/creative.md files them.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { done, flag, has, misused, parseArgs, usage } from "../src/data/cli.mjs";
 import { at, frontMatter, readJson, today } from "./lib.mjs";
@@ -13,7 +13,7 @@ const HELP = `usage: node scripts/posts.mjs ideas [--days 14] [--all] [--today Y
       post: best-of lists whose facts changed, new offers, companies that go past
       a guarantee's usual length, brand pages with the maker's own terms, and new
       "vs" pages. Each line names the page and the facts to use. Pages a post in
-      posts/ already covers (its page: field) are left out. 20 at most; --all for
+      creatives/ already covers (its page: field) are left out. 20 at most; --all for
       every one. --today pins the date for a test. Spends nothing.
 
 Prints the ideas, then Next:. Exit 0 done (none is fine), 1 when data/ is not
@@ -44,9 +44,9 @@ const rating = (slug) => {
 
 /** The pages a filed post already covers. */
 const covered = new Set(
-  existsSync(at("posts"))
-    ? readdirSync(at("posts")).flatMap((d) => {
-        const file = at("posts", d, "post.md");
+  existsSync(at("creatives"))
+    ? readdirSync(at("creatives")).flatMap((d) => {
+        const file = at("creatives", d, "creative.md");
         return existsSync(file) ? [frontMatter(readFileSync(file, "utf8"))?.data?.page].filter(Boolean) : [];
       })
     : [],
